@@ -1,0 +1,25 @@
+# Example configuration for the mortgage rate agent
+provider:
+  type: fred
+  api_key: YOUR_FRED_API_KEY
+  series_id: MORTGAGE30US
+
+clients:
+  - name: Alice Example
+    email: alice@example.com
+    threshold: 6.25
+  - name: Bob Borrower
+    email: bob@example.com
+    threshold: 6.0
+
+notifications:
+  console: true
+  email:
+    host: smtp.example.com
+    port: 587
+    username: smtp-user
+    password: smtp-password
+    use_tls: true
+    sender: "Mortgage Agent <alerts@example.com>"
+
+poll_interval_minutes: 60
