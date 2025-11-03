@@ -1,0 +1,31 @@
+# Example configuration for the mortgage rate agent
+provider:
+  # Use "manual" when you supply the rate via --rate on the CLI. To pull from FRED
+  # instead, change type to "fred" and provide the api_key below.
+  type: manual
+  # api_key: YOUR_FRED_API_KEY
+  # series_id: MORTGAGE30US
+
+clients:
+  - name: Alice Example
+    email: alice@example.com
+    current_rate: 6.25
+    remaining_term_months: 300
+    monthly_payment: 2300
+  - name: Bob Borrower
+    email: bob@example.com
+    current_rate: 6.0
+    remaining_term_months: 320
+    loan_amount: 475000
+
+notifications:
+  console: true
+  email:
+    host: smtp.example.com
+    port: 587
+    username: smtp-user
+    password: smtp-password
+    use_tls: true
+    sender: "Mortgage Agent <alerts@example.com>"
+
+poll_interval_minutes: 60
